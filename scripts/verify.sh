@@ -16,4 +16,4 @@ dotnet restore RemoteExplorer.csproj
 dotnet build RemoteExplorer.csproj -c Release --no-restore
 dotnet run --project tests/CoreTests.csproj -c Release
 dotnet run --project tests/MediaTests/MediaTests.csproj -c Release
-printf '\nAutomated checks passed. Review RELEASE-CHECKLIST.md for manual UI/security checks.\n'
+printf '\nAutomated checks passed. Review docs/RELEASE-CHECKLIST.md for manual UI/security checks.\n'
