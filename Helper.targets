@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <HelperRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</HelperRid>
+    <HelperRid Condition="'$(HelperRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</HelperRid>
+    <HelperOS Condition="$([System.String]::Copy('$(HelperRid)').StartsWith('osx-'))">darwin</HelperOS>
+    <HelperOS Condition="$([System.String]::Copy('$(HelperRid)').StartsWith('linux-'))">linux</HelperOS>
+    <HelperOS Condition="$([System.String]::Copy('$(HelperRid)').StartsWith('win-'))">windows</HelperOS>
+    <HelperArch Condition="$([System.String]::Copy('$(HelperRid)').EndsWith('-x64'))">amd64</HelperArch>
+    <HelperArch Condition="$([System.String]::Copy('$(HelperRid)').EndsWith('-arm64'))">arm64</HelperArch>
+    <HelperName Condition="'$(HelperOS)' == 'windows'">remote-explorer-sftp.exe</HelperName>
+    <HelperName Condition="'$(HelperName)' == ''">remote-explorer-sftp</HelperName>
+  </PropertyGroup>
+  <Target Name="BuildSftpHelper" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(HelperOS)' == '' Or '$(HelperArch)' == ''" Text="Unsupported helper runtime: $(HelperRid)" />
+    <MakeDir Directories="$(TargetDir)" />
+    <Exec WorkingDirectory="$(MSBuildThisFileDirectory)helper" EnvironmentVariables="GOOS=$(HelperOS);GOARCH=$(HelperArch);CGO_ENABLED=0" Command="go build -mod=mod -trimpath -o &quot;$(TargetDir)$(HelperName)&quot; ." />
+  </Target>
+  <Target Name="PublishSftpHelper" AfterTargets="Publish" DependsOnTargets="BuildSftpHelper">
+    <Copy SourceFiles="$(TargetDir)$(HelperName)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>

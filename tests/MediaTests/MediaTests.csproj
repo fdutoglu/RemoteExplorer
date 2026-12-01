@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.1" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" Condition="'$(OS)' == 'Windows_NT' Or $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win-'))" />
+    <Compile Include="../../FileSystems.cs" Link="FileSystems.cs"/>
+    <Compile Include="../../SftpFileSystem.cs" Link="SftpFileSystem.cs"/>
+    <Compile Include="../../TerminalLauncher.cs" Link="TerminalLauncher.cs"/>
+    <Compile Include="../../HostSettings.cs" Link="HostSettings.cs"/>
+    <Compile Include="../../Thumbnails.cs" Link="Thumbnails.cs"/><Compile Include="../../MediaEngine.cs" Link="MediaEngine.cs"/>
+    <Compile Include="../../VirtualFileGrid.cs" Link="VirtualFileGrid.cs"/>
+    <Compile Include="../../Design.cs" Link="Design.cs"/>
+    <Compile Include="../../Chrome.cs" Link="Chrome.cs"/><Compile Include="../../AdwaitaIcons.cs" Link="AdwaitaIcons.cs"/><Compile Include="../../WorkspacePresentation.cs" Link="WorkspacePresentation.cs"/><EmbeddedResource Include="../../Assets/Adwaita/*.png" LogicalName="RemoteExplorer.Icons.%(Filename)%(Extension)"/>
+    <Compile Include="../../QuickPreview.cs" Link="QuickPreview.cs"/><Compile Include="../../InteractionPolicy.cs" Link="InteractionPolicy.cs"/><Compile Include="../../FileEntryView.cs" Link="FileEntryView.cs"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.14" />
+    <PackageReference Include="Zeroconf" Version="3.7.16" />
+    <PackageReference Include="Avalonia.Headless" Version="11.3.14" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.14" />
+  </ItemGroup>
+  <Import Project="../../Helper.targets" Condition="'$(REMOTE_EXPLORER_TEST_HOST)' != ''" />
+</Project>

@@ -1,0 +1,147 @@
+Downloading pinned FFmpeg for osx-arm64 (imageio-ffmpeg 0.8.2)...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 26 21.5M   26 5903k    0     0  6671k      0  0:00:03 --:--:--  0:00:03 6670k 66 21.5M   66 14.3M    0     0  7783k      0  0:00:02  0:00:01  0:00:01 7782k100 21.5M  100 21.5M    0     0  8192k      0  0:00:02  0:00:02 --:--:-- 8192k
+ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers
+10.0.201
+go version go1.27.4 darwin/arm64
+OpenSSH_10.2p1, LibreSSL 3.3.6
+ok  	remoteexplorer/helper	0.410s
+  Determining projects to restore...
+  Restored /Users/user/Downloads/RemoteExplorer-0.6.7/RemoteExplorer.csproj (in 1,21 sec).
+  RemoteExplorer -> /Users/user/Downloads/RemoteExplorer-0.6.7/bin/Release/net10.0/RemoteExplorer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.38
+PASS: recursive size
+PASS: progress
+PASS: byte-for-byte transfer
+PASS: empty directory copied
+PASS: collision blocked
+PASS: cancellation
+PASS: staging cleaned on local cancellation
+PASS: changed source size blocks commit
+PASS: resume continues from nonzero offset
+PASS: resumed transfer matches source
+PASS: POSIX path escaping
+PASS: recursive deletion
+PASS: link copy rejected
+PASS: link deletion does not follow target
+PASS: saved hosts, bookmarks and custom ports roundtrip
+PASS: independent view settings roundtrip
+PASS: thumbnail cache policy roundtrip
+PASS: invalid settings fall back to defaults
+PASS: local regular file metadata preserved
+PASS: local directory metadata preserved
+PASS: recovery journal survives reopening
+PASS: restart recovery verifies and commits partial file
+PASS: restart recovery refuses existing final target
+PASS: restart recovery rejects corrupt partial
+PASS: corrupt recovery never commits
+PASS: restart recovery rejects changed source metadata
+PASS: OSC 7 directory validation
+PASS: folder terminal reuses matching reported directory
+PASS: folder terminal never reuses mismatched, exited or unreported session
+PASS: browser follow routes one time per location
+PASS: browser follow detects new directory
+PASS: terminal navigation does not cause browser follow feedback
+PASS: browser follow stops on host change
+PASS: browser follow opt out
+PASS: copy cd command uses POSIX quoting
+PASS: pending file and directory jobs survive reopening before start
+PASS: queued file starts without existing partial
+PASS: queued directory starts from persisted tree
+PASS: interrupted directory stage refused safely
+PASS: interrupted directory stage left untouched
+PASS: ordinary unchecked copy reports no SHA-256
+PASS: verified copy reports SHA-256
+PASS: restart recovery resumes partial directory and verifies tree
+PASS: corrupt complete directory member refused
+PASS: corrupt directory stage preserved without publication
+PASS: queued directory rejects changed tree
+PASS: SSH alias and Include parsing (isolated config)
+PASS: SSH discovery accepts banner on nonstandard loopback port
+PASS: SSH discovery rejects non-SSH listener
+PASS: unsafe SSH destination rejected
+PASS: unsafe SSH destination rejected
+PASS: unsafe SSH destination rejected
+INFO: isolated remote fixture: /home/user/remote-explorer-autotest-c94ad0ccf9224d509e966f654ec3f1e4
+PASS: live SFTP canonical directory
+PASS: real SSH PTY starts shell in selected directory
+PASS: live managed Bash accepts idle directory change (applied)
+PASS: live same shell, variable retained and literal Unicode/quoted directory name
+PASS: live running command rejects directory request
+PASS: live foreground command completed in original cwd
+PASS: live same-session sync works after command exits
+PASS: live missing directory rejected
+PASS: live managed shell exits normally and removes private session files
+PASS: live nested tree, Unicode filename, empty folder/file and verified roundtrip
+PASS: live regular file timestamp and POSIX mode upload
+PASS: live regular file timestamp and POSIX mode download
+PASS: live directory timestamp and POSIX mode upload
+PASS: live directory timestamp and POSIX mode download
+PASS: live restart recovery from partial SFTP file
+PASS: live queued directory recovered from persisted snapshot
+PASS: live restart recovery resumes partial directory and verifies tree
+PASS: live collision blocked
+PASS: live remote-to-remote via two sessions
+PASS: live rename
+PASS: live recursive delete
+METRIC: upload 30,61 MiB/s (256 MiB, full operation, no readback)
+PASS: live large upload SHA-256
+METRIC: download 49,62 MiB/s (256 MiB, full operation, no readback)
+PASS: live large download SHA-256
+PASS: native SCP benchmark SHA-256
+METRIC: SCP upload 30,59 MiB/s; download 47,64 MiB/s; app/SCP ratios %100,1 / %104,1 (diagnostic only)
+PASS: live individual cancellation
+PASS: live cancelled stage cleaned
+PASS: live parallel copies survive individual cancellation
+PASS: live SFTP preview HTTP range bytes
+PASS: live preview rejects unknown token
+PASS: live resumed transfer reports mandatory SHA-256 despite unchecked option
+PASS: live injected interruption resumes at nonzero offset
+PASS: live resumed file SHA-256
+SKIP: distinct second SSH host (optional REMOTE_EXPLORER_TEST_HOST_2)
+PASS: remote fixture cleaned
+METRIC: real grid first layout n=1000, elapsed=80,1ms, realized=20, created=20, columns=4
+PASS: real virtual grid initial controls bounded for 1000 entries
+PASS: real virtual grid initial layout below 5s regression guard for 1000 entries
+METRIC: real grid first layout n=10000, elapsed=15,2ms, realized=20, created=20, columns=4
+PASS: real virtual grid initial controls bounded for 10000 entries
+PASS: real virtual grid initial layout below 5s regression guard for 10000 entries
+METRIC: real grid first layout n=50000, elapsed=14,0ms, realized=20, created=20, columns=4
+PASS: real virtual grid initial controls bounded for 50000 entries
+PASS: real virtual grid initial layout below 5s regression guard for 50000 entries
+PASS: grid structural row stays transparent on hover
+PASS: grid structural row stays transparent on press
+PASS: grid structural row has no selection highlight
+METRIC: grid distant jump elapsed=13,2ms, offset=949502, realized=24, created=20
+PASS: virtual grid scrolls to distant real file card with bounded controls
+PASS: virtual grid returns to first entry
+PASS: virtual grid thumbnail resize reflows rows
+PASS: virtual grid window resize remains bounded
+PASS: virtual grid folder change clears stale tiles
+PASS: virtual grid empty folder clears tiles
+PASS: image type detection
+PASS: local image decode to 64x32
+PASS: thumbnail cache file created
+PASS: thumbnail size participates in cache key
+PASS: corrupt image fallback
+PASS: thumbnail cancellation
+PASS: video type detection
+PASS: local video thumbnail via actual FFmpeg
+INFO: isolated remote media fixture: /home/user/remote-explorer-media-test-07a4455ff7db40e6a576db9644fad054
+PASS: remote image thumbnail
+PASS: remote video thumbnail via actual SFTP range and FFmpeg
+PASS: remote media fixture cleaned
+PASS: cache hit without source read
+PASS: isolated thumbnail cache clear
+PASS: cache retention pruning on configure
+PASS: cache capacity and most recently used eviction
+PASS: cache clear preserves unrelated files
+
+Automated checks passed. Review RELEASE-CHECKLIST.md for manual UI/security checks.
+Automated suite passed; see SKIP lines for excluded scenarios.

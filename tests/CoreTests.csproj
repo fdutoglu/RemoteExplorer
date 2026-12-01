@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><Compile Remove="MediaTests/**/*.cs"/><Compile Include="../TransferJournal.cs" Link="TransferJournal.cs"/><Compile Include="../FileSystems.cs" Link="FileSystems.cs"/><Compile Include="../SftpFileSystem.cs" Link="SftpFileSystem.cs"/><Compile Include="../HostSettings.cs" Link="HostSettings.cs"/><Compile Include="../TerminalLauncher.cs" Link="TerminalLauncher.cs"/><Compile Include="../ManagedShell.cs" Link="ManagedShell.cs"/></ItemGroup>
+  <ItemGroup><PackageReference Include="Zeroconf" Version="3.7.16" /></ItemGroup>
+  <Import Project="../Helper.targets" Condition="'$(REMOTE_EXPLORER_TEST_HOST)' != ''" />
+</Project>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="bg" x1="0" x2="0.85" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#467CE6"/><stop offset="1" stop-color="#183466"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ECF5FF"/><stop offset="1" stop-color="#BBD9FF"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B6F6E6"/><stop offset="1" stop-color="#48D3B4"/></linearGradient>
+</defs>
+<rect x="87" y="96" width="850" height="850" rx="193" fill="#0C2244" opacity=".18"/>
+<rect x="80" y="80" width="864" height="864" rx="192" fill="url(#bg)"/>
+<rect x="84" y="84" width="856" height="856" rx="188" fill="none" stroke="#FFFFFF" stroke-opacity=".21" stroke-width="4"/>
+<!-- File manager window -->
+<rect x="185" y="263" width="654" height="524" rx="66" fill="#0A2045" opacity=".33"/>
+<rect x="185" y="244" width="654" height="524" rx="66" fill="#132D56"/>
+<path d="M251 244H773Q839 244 839 310V347H185V310Q185 244 251 244Z" fill="#D7E8FF"/>
+<circle cx="242" cy="296" r="11" fill="#527DB2"/>
+<circle cx="278" cy="296" r="11" fill="#527DB2"/>
+<circle cx="314" cy="296" r="11" fill="#527DB2"/>
+<rect x="222" y="381" width="264" height="350" rx="32" fill="url(#panel)"/>
+<rect x="538" y="381" width="264" height="350" rx="32" fill="url(#panel)"/>
+<!-- Folder silhouettes -->
+<path d="M254 453Q254 432 275 432H324L344 455H451V481H254Z" fill="#3B70CA"/>
+<rect x="254" y="464" width="197" height="109" rx="17" fill="#619BEB"/>
+<path d="M570 453Q570 432 591 432H640L660 455H767V481H570Z" fill="#3B70CA"/>
+<rect x="570" y="464" width="197" height="109" rx="17" fill="#619BEB"/>
+<path d="M268 620H435M268 669H386M584 620H751M584 669H702" stroke="#789ECB" stroke-width="18" stroke-linecap="round"/>
+<!-- Central transfer symbol -->
+<rect x="386" y="492" width="252" height="134" rx="42" fill="#132D56"/>
+<path d="M421 534H601M601 534L569 502M601 534L569 566M603 584H423M423 584L455 552M423 584L455 616" fill="none" stroke="url(#accent)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

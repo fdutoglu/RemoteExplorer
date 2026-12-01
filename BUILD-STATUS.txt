@@ -1,0 +1,4 @@
+Remote Explorer 0.8.0 — media consolidation source candidate
+Base: 0.7.8 MediaCandidate + ThumbnailHotfix + PersistentThumbnailHotfix (user-tested Mac). Previous tab/copy/Windows fixes retained.
+Standalone FFmpeg dependency removed from code, test generation, CI, and publishing. Existing SkiaSharp decodes large images, remote still-image input limited to 64 MiB; native decode has a 64 Mi pixel allocation guard. The VLC codecs are retained. Playback and persistent video worker architecture unchanged; diagnostics opt-in. Synthetic MP4 fixture embedded in tests. Large-image and portrait regression tests added.
+This revision is not yet compiled/run on macOS or .NET 10 in the authoring environment. Linux uses installed LibVLC; Windows native UI remains unverified. No production certification.

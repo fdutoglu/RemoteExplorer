@@ -1,0 +1,30 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Published apps / packages
+dist/
+publish/
+*.nupkg
+*.zip
+*.dmg
+
+# Go helper build output
+helper/remote-explorer-sftp
+helper/remote-explorer-sftp.exe
+
+# Local tooling (e.g. downloaded VLC)
+.tools/
+
+# Local test run logs
+test-results/
+
+# macOS
+.DS_Store
+._*
