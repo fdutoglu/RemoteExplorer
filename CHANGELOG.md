@@ -2,6 +2,11 @@
 
 Development history of Remote Explorer, newest first. These notes were written during development; instructions in older entries are historical and may no longer apply. For current build and usage instructions see [README.md](README.md).
 
+## 0.8.1
+
+- macOS: the menu bar shows "Remote Explorer" instead of "Avalonia Application", with its own About window.
+- New, simpler app icon.
+
 ## 0.8.0 first public pre-release
 
 - List view: clicking or double-clicking the empty area beside a file name now selects or opens that row. Dragging from it still draws a selection box.

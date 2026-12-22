@@ -1,4 +1,9 @@
-First public pre-release of Remote Explorer, a dual-pane SSH/SFTP file manager with an embedded terminal and media previews.
+Remote Explorer is a dual-pane SSH/SFTP file manager with an embedded terminal and media previews.
+
+**New in 0.8.1**
+
+- New, simpler app icon on macOS.
+- macOS: the menu bar shows "Remote Explorer" instead of "Avalonia Application", with its own About window.
 
 **This is pre-release software.** Automated tests and a packaged-app startup test pass on all three platforms, but Windows and Linux have not been tested by hand. Don't use it on irreplaceable data yet.
 

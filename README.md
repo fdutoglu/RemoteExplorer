@@ -4,7 +4,7 @@ A cross-platform, dual-pane desktop file manager for SSH/SFTP servers, with an e
 
 Remote Explorer runs entirely on your machine. The remote server only needs standard SFTP and, for the terminal, a POSIX-compatible shell. No agent or extra software is installed on the server.
 
-> **Status: pre-release (0.8.0).** The automated test suite passes on macOS (Apple silicon) against a real SSH host. On Windows and Linux, CI runs the core and media tests and starts the packaged app, but nobody has validated them by hand. Don't use it on irreplaceable data yet. See [Limitations](#limitations).
+> **Status: pre-release (0.8.1).** The automated test suite passes on macOS (Apple silicon) against a real SSH host. On Windows and Linux, CI runs the core and media tests and starts the packaged app, but nobody has validated them by hand. Don't use it on irreplaceable data yet. See [Limitations](#limitations).
 
 ## Features
 

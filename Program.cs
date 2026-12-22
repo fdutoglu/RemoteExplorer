@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Themes.Fluent;
 
@@ -20,7 +21,16 @@ internal static class Program
 public sealed class App : Application
 {
     internal static string? SmokeRoot;
-    public override void Initialize() => Design.Install(this);
+    public override void Initialize()
+    {
+        // macOS shows this name in the menu bar and in Hide/Quit; the default is "Avalonia Application".
+        Name="Remote Explorer";
+        Design.Install(this);
+        if(!OperatingSystem.IsMacOS())return;
+        var about=new NativeMenuItem("About Remote Explorer");
+        about.Click+=async(_,_)=>{if(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime{MainWindow:MainWindow window})await window.ShowAbout();};
+        NativeMenu.SetMenu(this,new NativeMenu{Items={about}});
+    }
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) desktop.MainWindow = new MainWindow(SmokeRoot,code=>desktop.Shutdown(code));
