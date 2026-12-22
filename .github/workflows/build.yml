@@ -168,4 +168,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd packages && sha256sum RemoteExplorer-* > SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" packages/* --verify-tag --prerelease --generate-notes --title "Remote Explorer ${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" packages/* --verify-tag --prerelease --notes-file docs/RELEASE-NOTES.md --title "Remote Explorer ${GITHUB_REF_NAME#v}"

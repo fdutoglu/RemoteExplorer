@@ -2,6 +2,13 @@
 
 Development history of Remote Explorer, newest first. These notes were written during development; instructions in older entries are historical and may no longer apply. For current build and usage instructions see [README.md](README.md).
 
+## 0.8.0 first public pre-release
+
+- List view: clicking or double-clicking the empty area beside a file name now selects or opens that row. Dragging from it still draws a selection box.
+- Linux: media previews work with only the runtime VLC packages installed (`libvlc.so.5`).
+- Packages for macOS (Apple silicon), Windows x64 and Linux x64, built and smoke-tested by CI.
+- Licensed under GPL-3.0.
+
 ## 0.8.0 media consolidation candidate (current; supersedes all older media/build instructions)
 - Standalone FFmpeg is no longer invoked, downloaded or bundled. LibVLC still includes its own codec plugins, including libavcodec; these must stay. Small image previews retain Avalonia decoding. Larger images use existing SkiaSharp sampled decoding, capped at 64 Mi pixels of decoded frame; remote large still images are read into a bounded 64 MiB buffer. Unsupported/over-budget images retain the file icon. Local large images read directly from the file. Video thumbnails still use the isolated persistent workers and bounded HTTP range access; playback is unchanged.
 - Existing thumbnail cache keys, first Tab Hotfix, Copy Name Hotfix, Windows terminal test and SFTP helper hotfix retained. Two unused standalone macOS GUI/notification VLC modules removed from the private runtime. Profiling remains opt-in in normal runs.

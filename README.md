@@ -4,7 +4,7 @@ A cross-platform, dual-pane desktop file manager for SSH/SFTP servers, with an e
 
 Remote Explorer runs entirely on your machine. The remote server only needs standard SFTP and, for the terminal, a POSIX-compatible shell. No agent or extra software is installed on the server.
 
-> **Status: pre-release (0.8.0).** The automated test suite passes on macOS (Apple silicon) against a real SSH host. Windows and Linux builds are covered by CI but have not been validated by hand. Don't use it on irreplaceable data yet. See [Limitations](#limitations).
+> **Status: pre-release (0.8.0).** The automated test suite passes on macOS (Apple silicon) against a real SSH host. On Windows and Linux, CI runs the core and media tests and starts the packaged app, but nobody has validated them by hand. Don't use it on irreplaceable data yet. See [Limitations](#limitations).
 
 ## Features
 
@@ -16,13 +16,17 @@ Remote Explorer runs entirely on your machine. The remote server only needs stan
 - **Windows servers.** Drive roots such as `D:\` and PowerShell terminals on Windows OpenSSH servers.
 - **Themes and settings.** Light, dark or system theme. Preferences and window layout are saved per user.
 
+## Download
+
+Packages for macOS (Apple silicon), Windows x64 and Linux x64 are on the [Releases](https://github.com/fdutoglu/RemoteExplorer/releases) page, with first-launch instructions for each platform. Intel Macs need to [build from source](#build-an-app).
+
 ## Requirements
 
 **To run**
 
 - OpenSSH client (`ssh`) on your machine.
 - An SSH host you can already log in to **without a password prompt** (key or agent), with its host key already in `known_hosts`. Unknown host keys are rejected.
-- Linux only: LibVLC 3 and its plugins installed on the client (e.g. `vlc` / `libvlc` packages). macOS and Windows builds bundle LibVLC.
+- Linux only: LibVLC 3 and its plugins installed on the client for media previews (Debian/Ubuntu: `libvlc5 vlc-plugin-base vlc-plugin-video-output`). macOS and Windows builds bundle LibVLC.
 
 **To build**
 
@@ -107,12 +111,10 @@ helper/           Go SFTP helper
 tests/            Core and media test projects
 scripts/          Build, publish and verification scripts
 Assets/           App icon and Adwaita icon set
-docs/             Release checklist, hotfix notes, past test reports
+docs/             Release notes and checklist, hotfix notes, past test reports
 CHANGELOG.md      Development history
 ```
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved.
-
-Third-party components keep their own licenses: the Adwaita icons in `Assets/Adwaita/` are from the GNOME Project (LGPL-3 / CC-BY-SA, see [COPYRIGHT.txt](Assets/Adwaita/COPYRIGHT.txt)); LibVLC is LGPL-2.1+ and its plugins include codecs under their own licenses.
+[GNU General Public License v3.0](LICENSE). Bundled and third-party components keep their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
