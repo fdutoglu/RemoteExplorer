@@ -8,7 +8,14 @@ internal static class MediaEngine {
     static extern int MacSetEnv([MarshalAs(UnmanagedType.LPUTF8Str)] string name,[MarshalAs(UnmanagedType.LPUTF8Str)] string value,int overwrite);
     [DllImport("libc", EntryPoint="setenv", SetLastError=true)]
     static extern int UnixSetEnv([MarshalAs(UnmanagedType.LPUTF8Str)] string name,[MarshalAs(UnmanagedType.LPUTF8Str)] string value,int overwrite);
+    // Linux runtime packages ship only versioned sonames (libvlc.so.5); the unversioned
+    // names LibVLCSharp imports exist only in -dev packages. Used as a fallback only.
+    static IntPtr ResolveVersioned(System.Reflection.Assembly _,string name){
+        var file=name switch{"libvlc"=>"libvlc.so.5","libvlccore"=>"libvlccore.so.9","libX11"=>"libX11.so.6",_=>null};
+        return file!=null&&NativeLibrary.TryLoad(file,out var handle)?handle:IntPtr.Zero;
+    }
     static readonly Lazy<bool> initialized=new(()=>{
+        if(OperatingSystem.IsLinux())System.Runtime.Loader.AssemblyLoadContext.Default.ResolvingUnmanagedDll+=ResolveVersioned;
         var root=Environment.GetEnvironmentVariable("REMOTE_EXPLORER_VLC_ROOT");
         if(string.IsNullOrWhiteSpace(root))root=Path.Combine(AppContext.BaseDirectory,"vlc");
         if(Directory.Exists(Path.Combine(root,"lib"))){

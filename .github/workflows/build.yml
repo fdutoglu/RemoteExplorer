@@ -1,12 +1,14 @@
 name: Build and core tests
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   verify:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             rid: osx-arm64
           - os: ubuntu-latest
             rid: linux-x64
@@ -109,14 +111,61 @@ jobs:
           dotnet run --project tests/MediaTests/MediaTests.csproj -c Release
       - name: Publish application
         shell: bash
-        run: bash scripts/publish.sh "${{ matrix.rid }}"
-      - name: Native window smoke (Linux/Xvfb)
-        if: runner.os == 'Linux'
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then bash scripts/publish-macos.sh
+          else bash scripts/publish.sh "${{ matrix.rid }}"; fi
+      - name: Native window smoke (packaged application)
+        timeout-minutes: 4
         shell: bash
         run: |
-          sudo apt-get install -y xvfb
-          REMOTE_EXPLORER_NATIVE_TEST_HOST=rex-ci timeout 120s xvfb-run -a "dist/${{ matrix.rid }}/RemoteExplorer" --smoke-test
+          set -euo pipefail
+          case "$RUNNER_OS" in
+            Linux)
+              sudo apt-get install -y xvfb
+              export REMOTE_EXPLORER_NATIVE_TEST_HOST=rex-ci
+              timeout 120s xvfb-run -a "dist/${{ matrix.rid }}/RemoteExplorer" --smoke-test;;
+            macOS) "dist/Remote Explorer.app/Contents/MacOS/RemoteExplorer" --smoke-test;;
+            Windows) "dist/${{ matrix.rid }}/RemoteExplorer.exe" --smoke-test;;
+          esac
+      # Archives keep Unix permissions, symlinks and the macOS bundle signature intact.
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p packages
+          name="RemoteExplorer-${{ matrix.rid }}"
+          case "$RUNNER_OS" in
+            Linux) tar -czf "packages/$name.tar.gz" --transform "s,^${{ matrix.rid }},$name," -C dist "${{ matrix.rid }}";;
+            macOS) codesign --verify --deep "dist/Remote Explorer.app"; ditto -c -k --keepParent "dist/Remote Explorer.app" "packages/$name.zip";;
+            Windows) (cd "dist/${{ matrix.rid }}" && 7z a -tzip -bso0 "../../packages/$name.zip" .);;
+          esac
+          ls -l packages
       - uses: actions/upload-artifact@v4
         with:
           name: RemoteExplorer-${{ matrix.rid }}
-          path: dist/${{ matrix.rid }}
+          path: packages/*
+          if-no-files-found: error
+
+  # Pushing a tag such as v0.8.0 publishes the packages, only if every platform passed.
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the project version
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' RemoteExplorer.csproj)
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Create pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd packages && sha256sum RemoteExplorer-* > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" packages/* --verify-tag --prerelease --generate-notes --title "Remote Explorer ${GITHUB_REF_NAME#v}"
